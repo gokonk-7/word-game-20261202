@@ -1,0 +1,88 @@
+/* WordForge — The Portmanteau Lab. Warm forge theme: charcoal bench, amber glow. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #1a140f radial-gradient(ellipse at 50% 0%, #3a2a18 0%, #1a140f 70%);
+  color: #f5ead6;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#app { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+h1 { font-size: 52px; margin: 8px 0 0; color: #ffb347; text-shadow: 0 2px 0 #7a4a00, 0 0 24px rgba(255, 179, 71, .35); letter-spacing: 1px; }
+h2 { font-size: 24px; margin: 4px 0 12px; color: #ffd98a; font-weight: normal; font-style: italic; }
+h3 { color: #ffb347; margin: 0 0 8px; }
+.tagline { font-size: 18px; color: #e8d9b8; }
+.screen { text-align: center; }
+
+/* HUD */
+.hud { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+.hud-item {
+  background: #2b2118; border: 1px solid #6b4f2a; border-radius: 10px;
+  padding: 8px 14px; font-size: 17px; font-weight: bold; color: #ffd98a;
+}
+.hearts { color: #ff6b6b; letter-spacing: 2px; }
+.timer { min-width: 64px; }
+.timer.low { color: #ff5252; border-color: #ff5252; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+
+/* Parents + definition */
+.parents { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 4px; }
+.parent-word {
+  font-size: 34px; font-weight: bold; letter-spacing: 2px; color: #fff3d6;
+  background: linear-gradient(180deg, #4a3421, #2e2114);
+  border: 2px solid #ffb347; border-radius: 12px; padding: 12px 22px;
+  box-shadow: 0 4px 0 #1c130a;
+}
+.plus { font-size: 30px; color: #ffb347; font-weight: bold; }
+.definition { font-size: 20px; font-style: italic; color: #d8c9a3; margin: 14px 0 18px; min-height: 28px; }
+
+/* Answer slots */
+.slots { display: flex; gap: 6px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
+.slot {
+  width: 44px; height: 54px; line-height: 54px; font-size: 30px; font-weight: bold;
+  border: 2px solid #6b4f2a; border-bottom: 4px solid #ffb347; border-radius: 8px;
+  background: #241a10; color: #ffd98a; text-align: center;
+}
+.slot.filled { background: #2f6b2f; border-color: #7dd87d; color: #eaffea; }
+
+/* Tile rack */
+.rack { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.tile {
+  width: 52px; height: 52px; font-size: 26px; font-weight: bold; font-family: inherit;
+  color: #2a1c08; background: linear-gradient(180deg, #ffe1a1, #ffb347);
+  border: 2px solid #8a5a00; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 4px 0 #8a5a00; transition: transform .06s, box-shadow .06s;
+}
+.tile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 #8a5a00; }
+.tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a00; }
+.tile.used { opacity: .35; cursor: default; box-shadow: none; }
+.tile.locked { background: linear-gradient(180deg, #b8f0b8, #5cb85c); border-color: #2e7d32; color: #0c2f0c; opacity: 1; }
+
+/* Buttons + messages */
+.btn {
+  font-family: inherit; font-size: 17px; font-weight: bold; color: #2a1c08;
+  background: linear-gradient(180deg, #ffe1a1, #ffb347); border: 2px solid #8a5a00;
+  border-radius: 10px; padding: 10px 18px; cursor: pointer; box-shadow: 0 3px 0 #8a5a00;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.big { font-size: 22px; padding: 14px 30px; margin-top: 10px; }
+.controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+.message { font-size: 18px; min-height: 26px; margin: 8px 0; }
+.message.good { color: #8be08b; }
+.message.bad { color: #ff8a8a; }
+.message.hint { color: #8ec9ff; }
+.wrong { font-size: 16px; color: #c9a86a; letter-spacing: 2px; min-height: 22px; }
+
+/* Title / end screens */
+.howto {
+  text-align: left; max-width: 620px; margin: 18px auto; padding: 18px 22px;
+  background: rgba(43, 33, 24, .85); border: 1px solid #6b4f2a; border-radius: 14px;
+}
+.howto li { margin: 7px 0; font-size: 17px; line-height: 1.45; }
+.controls-line { font-size: 15px; color: #c9a86a; margin-top: 12px; }
+.best-line { color: #ffd98a; font-size: 17px; }
+.final-score { font-size: 40px; font-weight: bold; color: #ffb347; margin: 10px 0; }
+.final-stats, .final-best { font-size: 19px; color: #e8d9b8; }
